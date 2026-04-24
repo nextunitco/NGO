@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HopeAble Foundation | Empowering Every Child</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- DESIGN SYSTEM & VARIABLES --- */
+        :root {
+            --primary: #4A90E2; 
+            --primary-soft: rgba(74, 144, 226, 0.1);
+            --secondary: #6FCF97; 
+            --accent: #F2994A; 
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --radius-lg: 24px;
+            --radius-md: 12px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* --- BASE STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; line-height: 1.2; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+        .section-padding { padding: 100px 0; }
+        .center { text-align: center; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            height: 80px; display: flex; align-items: center; background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px); position: fixed; top: 0; width: 100%; z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-size: 1.5rem; font-weight: 800; text-decoration: none; color: var(--text-main); }
+        .logo span { color: var(--primary); }
+        
+        .nav-links { display: flex; list-style: none; gap: 2rem; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; transition: var(--transition); font-size: 0.9rem; }
+        .nav-links a:hover { color: var(--primary); }
+        
+        .nav-cta { 
+            background: var(--primary); 
+            color: white !important; 
+            padding: 10px 24px; 
+            border-radius: 50px; 
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3); 
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero { padding: 160px 0 100px; background: white; }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .badge { 
+            display: inline-block; background: var(--primary-soft); color: var(--primary); 
+            padding: 6px 16px; border-radius: 50px; font-weight: 700; font-size: 0.8rem; margin-bottom: 1.5rem;
+        }
+        .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1.5rem; }
+        .hero p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 540px; }
+        .hero-btns { display: flex; gap: 1rem; }
+        .btn { padding: 16px 36px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: var(--transition); border: none; cursor: pointer; display: inline-block; }
+        .btn-p { background: var(--primary); color: white; }
+        .btn-s { background: var(--secondary); color: white; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
+
+        /* --- CARDS & GRIDS --- */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { 
+            background: var(--bg-card); padding: 3rem; border-radius: var(--radius-lg); 
+            border: 1px solid var(--border); transition: var(--transition);
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: var(--shadow); }
+        .icon-box { 
+            width: 60px; height: 60px; background: var(--primary-soft); border-radius: 16px; 
+            display: flex; align-items: center; justify-content: center; color: var(--primary); 
+            font-size: 1.5rem; margin-bottom: 1.5rem; 
+        }
+
+        /* --- DONATION SECTION --- */
+        .donate-box { 
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; background: white; 
+            padding: 4rem; border-radius: 40px; border: 1px solid var(--border); 
+        }
+        .progress-container { margin: 2rem 0; }
+        .progress-bar { height: 10px; background: #eee; border-radius: 10px; overflow: hidden; margin: 10px 0; }
+        .progress-fill { height: 100%; background: var(--secondary); width: 35%; }
+        .bank-info { background: var(--bg-body); padding: 1.5rem; border-radius: 15px; margin-top: 2rem; border-left: 4px solid var(--accent); }
+
+        /* --- FORM STYLES --- */
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem; }
+        input, textarea { width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: 12px; font-family: inherit; outline: none; transition: var(--transition); }
+        input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
+
+        /* --- FLOATING & FOOTER --- */
+        .floating-heart {
+            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; 
+            background: var(--accent); color: white; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            box-shadow: 0 10px 20px rgba(242, 153, 74, 0.3); z-index: 999; text-decoration: none;
+            transition: var(--transition);
+        }
+        .floating-heart:hover { transform: scale(1.1); }
+
+        footer { background: #0f172a; color: #94a3b8; padding: 80px 0 40px; text-align: center; }
+        .footer-logo { color: white; font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; display: block; text-decoration: none; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 968px) {
+            .hero-grid, .donate-box { grid-template-columns: 1fr; text-align: center; }
+            .hero-btns { justify-content: center; }
+            .hero-visual { order: -1; }
+            
+            .menu-toggle { display: block; }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                padding: 40px 0;
+                transition: 0.4s ease;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            }
+
+            .nav-links.active { left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">HopeAble<span>.</span></a>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="about.html">About</a></li>
+                <li><a href="programs.html">Programs</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="donate.html" class="nav-cta">Take Action</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="badge">CAC REGISTERED • RC 126925</span>
+                <h1>Empowering Every Child, Regardless of Ability.</h1>
+                <p>We provide specialized therapy, medical assistance, and inclusive education for children with special needs in Lagos.</p>
+                <div class="hero-btns">
+                    <a href="#donate" class="btn btn-p">Donate Now</a>
+                    <a href="#contact" class="btn btn-s">Join Us</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="https://images.unsplash.com/photo-1594608661623-aa0bd3a69d98?auto=format&fit=crop&w=800&q=80" alt="Special Needs Education" style="width: 100%; border-radius: 30px; box-shadow: 20px 20px 0px var(--primary-soft);">
+            </div>
+        </div>
+    </section>
+
+    <section id="programs" class="section-padding">
+        <div class="container">
+            <div class="center" style="margin-bottom: 60px;">
+                <h2 style="font-size: 2.5rem;">Our Core Programs</h2>
+                <p style="color: var(--text-muted);">Transforming lives through dedicated care and modern methodology.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="icon-box"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Inclusive Education</h3>
+                    <p>Customized learning plans and sensory-friendly tools adapted for neurodivergent minds.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Therapy & Rehab</h3>
+                    <p>Occupational and physical therapy focused on gaining independence and mobility.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box"><i class="fas fa-medkit"></i></div>
+                    <h3>Medical Aid</h3>
+                    <p>Facilitating access to pediatric specialists and essential assistive devices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="donate" class="section-padding" style="background: var(--bg-body);">
+        <div class="container">
+            <div class="donate-box">
+                <div class="donate-info">
+                    <span class="badge" style="background: white;">Support Our Mission</span>
+                    <h2>Every contribution unlocks a new ability.</h2>
+                    <p>Your support goes directly toward therapy equipment and educational scholarships for children in Akoka.</p>
+                    
+                    <div class="progress-container">
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem;">
+                            <span>Raised: ₦1,250,000</span>
+                            <span>Goal: ₦5,000,000</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill"></div></div>
+                    </div>
+
+                    <div class="bank-info">
+                        <p><strong>Bank:</strong> Providus Bank</p>
+                        <p><strong>Account (NGN):</strong> 5401002727</p>
+                        <p><strong>Account (USD):</strong> 4101002707</p>
+                        <p style="font-size: 0.85rem; margin-top: 10px; color: var(--text-main); font-weight: 600;">Account Name: Fond Treasure Foundation</p>
+                    </div>
+                </div>
+
+                <div class="donate-form">
+                    <form id="donationForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount (₦)</label>
+                            <input type="number" id="amount" placeholder="5000" min="500" required>
+                        </div>
+                        <button type="submit" class="btn btn-p" style="width: 100%;">Support Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <a href="#" class="footer-logo">HopeAble<span>.</span></a>
+            <p>15/17, Tunde Bello Street, Akoka, Lagos, Nigeria.</p>
+            <div style="margin-top: 30px; font-size: 1.2rem; display: flex; justify-content: center; gap: 20px;">
+                <a href="#" style="color: inherit;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: inherit;"><i class="fab fa-facebook"></i></a>
+                <a href="#" style="color: inherit;"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p style="margin-top: 30px; font-size: 0.8rem;">&copy; 2026 HopeAble Foundation. RC 126925.</p>
+        </div>
+    </footer>
+
+    <a href="#donate" class="floating-heart"><i class="fas fa-heart"></i></a>
+
+    <script>
+        // Mobile Menu Toggle Logic
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.querySelector('i').classList.replace('fa-times', 'fa-bars');
+            });
+        });
+
+        // Form Validation & Handling
+        const donationForm = document.getElementById('donationForm');
+
+        donationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const amount = document.getElementById('amount').value;
+
+            if (name && email && amount) {
+                donationForm.innerHTML = `
+                    <div style="text-align: center; padding: 40px 20px; animation: fadeIn 0.5s ease;">
+                        <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--secondary); margin-bottom: 20px;"></i>
+                        <h3 style="margin-bottom: 10px;">Thank you, ${name}!</h3>
+                        <p style="color: var(--text-muted);">A representative will contact you via ${email} regarding the receipt of your ₦${Number(amount).toLocaleString()} donation.</p>
+                    </div>
+                `;
+            }
+        });
+
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .donate-box, .hero-text, .hero-visual').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            el.style.transition = 'all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1)';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>

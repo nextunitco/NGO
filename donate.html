@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Our Cause | HopeAble Foundation</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- DESIGN SYSTEM --- */
+        :root {
+            --primary: #4A90E2; 
+            --primary-soft: rgba(74, 144, 226, 0.1);
+            --secondary: #6FCF97; 
+            --accent: #F2994A; 
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --radius-lg: 24px;
+            --radius-md: 12px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            line-height: 1.6;
+        }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+
+        /* --- NAV --- */
+        nav {
+            height: 80px; display: flex; align-items: center; background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px); position: fixed; top: 0; width: 100%; z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-size: 1.5rem; font-weight: 800; text-decoration: none; color: var(--text-main); }
+        .logo span { color: var(--primary); }
+        .nav-links { display: flex; list-style: none; gap: 2rem; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; }
+        .nav-links a:hover { color: var(--primary); }
+        
+        .nav-cta { 
+            background: var(--primary); 
+            color: white !important; 
+            padding: 10px 24px; 
+            border-radius: 50px; 
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3); 
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        /* --- DONATE LAYOUT --- */
+        .donate-wrapper { padding: 140px 0 100px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; }
+
+        .info-side h1 { font-size: 3rem; margin-bottom: 1.5rem; }
+        .info-side p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem; }
+
+        .impact-list { list-style: none; margin-bottom: 3rem; }
+        .impact-list li { 
+            display: flex; gap: 15px; margin-bottom: 20px; padding: 20px; 
+            background: white; border-radius: var(--radius-md); border: 1px solid var(--border);
+        }
+        .impact-list i { color: var(--secondary); font-size: 1.2rem; margin-top: 4px; }
+        .impact-list h4 { margin-bottom: 5px; }
+
+        /* --- FORM CARD --- */
+        .donate-card { 
+            background: white; padding: 3rem; border-radius: var(--radius-lg); 
+            border: 1px solid var(--border); box-shadow: var(--shadow); 
+        }
+        .bank-details { 
+            background: var(--primary-soft); padding: 1.5rem; border-radius: var(--radius-md); 
+            margin-bottom: 2rem; border-left: 5px solid var(--primary);
+        }
+        .bank-details h4 { margin-bottom: 10px; color: var(--primary); }
+        .bank-row { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.9rem; }
+        .bank-row span:first-child { font-weight: 600; }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem; }
+        input, select { width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: 12px; font-family: inherit; outline: none; transition: var(--transition); }
+        input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
+
+        .btn { 
+            width: 100%; padding: 16px; border-radius: 50px; border: none; 
+            background: var(--primary); color: white; font-weight: 800; 
+            font-size: 1rem; cursor: pointer; transition: var(--transition); 
+        }
+        .btn:hover { background: #357abd; transform: translateY(-2px); }
+
+        footer { background: #0f172a; color: #94a3b8; padding: 60px 0; text-align: center; margin-top: 40px; }
+
+        @media (max-width: 968px) {
+            .donate-wrapper { grid-template-columns: 1fr; text-align: center; }
+            .impact-list li { text-align: left; }
+            .info-side h1 { font-size: 2.2rem; }
+            
+            .menu-toggle { display: block; }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                padding: 40px 0;
+                transition: 0.4s ease;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            }
+
+            .nav-links.active { left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">HopeAble<span>.</span></a>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="about.html">About</a></li>
+                <li><a href="programs.html">Programs</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="donate.html" class="nav-cta">Take Action</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="donate-wrapper">
+            
+            <section class="info-side">
+                <span style="color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">Join the Mission</span>
+                <h1>Your kindness creates a future.</h1>
+                <p>Every donation to HopeAble Foundation goes directly towards providing specialized tools and professional care for children in Akoka.</p>
+                
+                <ul class="impact-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>₦5,000 Support</h4>
+                            <p style="font-size: 0.85rem;">Provides educational materials for one child for a month.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>₦25,000 Support</h4>
+                            <p style="font-size: 0.85rem;">Covers 5 sessions of specialized occupational therapy.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>Custom Amount</h4>
+                            <p style="font-size: 0.85rem;">Contributes to our goal of a new sensory rehabilitation center.</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="donate-card">
+                <div class="bank-details">
+                    <h4>Direct Bank Transfer</h4>
+                    <div class="bank-row"><span>Account Name</span> <span>Fond Treasure Foundation</span></div>
+                    <div class="bank-row"><span>Bank Name</span> <span>Providus Bank</span></div>
+                    <div class="bank-row"><span>NGN Account</span> <span>5401002727</span></div>
+                    <div class="bank-row"><span>USD Account</span> <span>4101002707</span></div>
+                </div>
+
+                <form id="donationForm">
+                    <h3 style="margin-bottom: 1.5rem;">Donation Registry</h3>
+                    <div class="form-group">
+                        <label>Donor Full Name</label>
+                        <input type="text" id="donorName" placeholder="e.g. John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="donorEmail" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Donation Category</label>
+                        <select id="category">
+                            <option value="general">General Support</option>
+                            <option value="therapy">Therapy Services</option>
+                            <option value="education">Educational Tools</option>
+                            <option value="medical">Medical Aid</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount (₦)</label>
+                        <input type="number" id="donorAmount" placeholder="5000" min="500" required>
+                    </div>
+                    <button type="submit" class="btn">Confirm Donation Intent</button>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 15px; text-align: center;">
+                        By clicking, you'll receive a follow-up email with your donation receipt after the transfer is verified.
+                    </p>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 HopeAble Foundation. RC 126925.</p>
+            <p style="font-size: 0.8rem; margin-top: 5px; opacity: 0.6;">Akoka, Lagos, Nigeria.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        document.getElementById('donationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('donorName').value;
+            
+            this.innerHTML = `
+                <div style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-heart" style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                    <h2>Thank you, ${name}!</h2>
+                    <p>We've logged your intent. Please complete the transfer to the bank details above if you haven't already. A receipt will be sent shortly.</p>
+                    <a href="index.html" class="btn" style="display:inline-block; margin-top:20px; text-decoration:none;">Back to Home</a>
+                </div>
+            `;
+        });
+    </script>
+
+</body>
+</html>
